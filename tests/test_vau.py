@@ -504,7 +504,7 @@ AUDIO_CAPS = {"stream", "output", "ordered", "stats", "pca", "directions", "cont
 
 def test_the_audio_collection_is_the_core_units_tuned_and_leaves_the_core_ones_alone():
     a = vau.Registry(collection="audio").load()
-    assert not a.errors and len(list(a)) == 13
+    assert not a.errors and len(list(a)) == 15
     assert {u.collection for u in a} == {"audio"} and a.get("beatrepeat").m["title"] == "Frame Repeat"
     assert vau.collection.name(a.get("delay")) == "Lookback"                  # no prefix: the names as an audio host shows them
     assert a.get("delay").m["params"][0]["default"] == 8 and a.get("morph") is None and a.get("entropy") is None
@@ -557,3 +557,47 @@ def test_vau_mlx_imports_without_mlx_and_names_what_it_ports():
     import vau.mlx
     assert vau.mlx.PORTED == {"neuron", "erosion", "abliterate"}
     assert all(hasattr(vau.mlx, f) for f in ("neuron_fn", "erosion_fn", "abliterate_fn", "port"))
+
+
+# ---------------------------------------------------------------------------------------------- Anti-Synthesis, Antithesis
+def test_antisynthesis_pushes_away_from_the_average_of_the_positions_before():
+    from vau.units.antisynthesis import antisynthesis_edit
+    h = torch.tensor([[[0.0, 0.0], [1.0, 0.0], [1.0, 0.0], [0.0, 1.0]]])
+    pos = torch.arange(4)
+    out = antisynthesis_edit(0.5, 10.0, 1.0, {}, first=1)(h, pos)
+    assert torch.equal(out[0, :2], h[0, :2])                     # the sink, and position 1 with nothing before it
+    assert torch.allclose(out[0, 2], torch.tensor([1.0, 0.0]))   # equal to the average: no push
+    # avg[2] = 0.5 · [1, 0] + 0.5 · [1, 0] = [1, 0];  h'[3] = h[3] + (h[3] − avg[2]) = [−1, 2]
+    assert torch.allclose(out[0, 3], torch.tensor([-1.0, 2.0]))
+    assert torch.equal(antisynthesis_edit(0.5, 10.0, 0.0, {}, first=1)(h, pos), h)   # amount 0 is neutral
+
+
+def test_antisynthesis_caps_its_push_and_averages_the_stream_before_it():
+    from vau.units.antisynthesis import antisynthesis_edit
+    mem = {}
+    e = antisynthesis_edit(0.0, 0.5, 2.0, mem, first=0)
+    e(torch.tensor([[[3.0, 0.0]]]), torch.tensor([0]))
+    out = e(torch.tensor([[[0.0, 4.0]]]), torch.tensor([1]))
+    assert torch.isclose(torch.linalg.vector_norm(out[0, 0] - torch.tensor([0.0, 4.0])), torch.tensor(2.0))   # 0.5 · ‖h‖
+    assert torch.equal(mem[1], torch.tensor([0.0, 4.0])) and 0 not in mem   # decay 0: the average is the stream itself
+
+
+def test_antithesis_reflects_through_the_mean_along_its_axes():
+    from vau.units.antithesis import antithesis_edit
+    mean, v = torch.tensor([1.0, 0.0]), torch.tensor([[1.0, 0.0]])
+    h = torch.tensor([[[0.0, 0.0], [3.0, 2.0], [3.0, 2.0]]])
+    pos = torch.arange(3)
+    out = antithesis_edit(mean, v, 1.0, first=1)(h, pos)
+    assert torch.equal(out[0, 0], h[0, 0])                       # the sink untouched
+    assert torch.allclose(out[0, 1], torch.tensor([-1.0, 2.0]))  # 3 reflected through 1; the other axis kept
+    half = antithesis_edit(mean, v, 0.5, first=0)(h, pos)
+    assert torch.allclose(half[0, 1], torch.tensor([1.0, 2.0]))  # at the mean
+    assert antithesis_edit(mean, v, 0.0)(h, pos) is h
+
+
+def test_antithesis_swings_between_the_stream_and_its_opposite():
+    from vau.units.antithesis import antithesis_edit
+    mean, v = torch.zeros(1), torch.ones(1, 1)
+    h = torch.ones(1, 5, 1)
+    out = antithesis_edit(mean, v, 1.0, swing=2, first=0)(h, torch.arange(5))
+    assert torch.allclose(out[0, :, 0], torch.tensor([1.0, 0.0, -1.0, 0.0, 1.0]), atol=1e-6)   # period 4 positions

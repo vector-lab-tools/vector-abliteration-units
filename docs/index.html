@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-inner">
-      <span class="kicker">Vector Lab · shared standard · VAU 1 · version 0.3.2</span>
+      <span class="kicker">Vector Lab · shared standard · VAU 1 · version 0.3.3</span>
       <h1>Vector Abliteration Units</h1>
       <p class="tagline">A standard for units that change, or read, what a model does from inside, and the host that loads and runs them.</p>
       <div class="hero-actions">
@@ -86,7 +86,7 @@
     <section class="section wrap reveal" id="units">
       <span class="num">02</span>
       <h2>The Core Collection</h2>
-      <p>The package ships sixteen units, which together make up the Core Collection. Eleven are effects that act on the stream (vNorm Shrink, vTanh Squash, vLookback, vRunning Average, vQuantise, vRotate, vPrincipal Bands, vSparsify, vPosition Repeat, vBand Shrink and vComponent Clamp). vAbliterate removes a direction from what attention and MLPs write over a span of blocks, vMorph is fitted to a direction's texts and changes what the blocks write on them, and vNeuron edits named MLP neurons. The other two, vEntropy and vPeak share, are meters. Each unit declares the settings at which it changes nothing, and the tests check that at those settings the stream comes back unchanged. The <a href="units.html">units page</a> gives each unit's parameters, ranges and neutral values, its help text and the function it runs.</p>
+      <p>The package ships eighteen units, which together make up the Core Collection. Thirteen are effects that act on the stream (vNorm Shrink, vTanh Squash, vLookback, vRunning Average, vQuantise, vRotate, vPrincipal Bands, vSparsify, vPosition Repeat, vBand Shrink, vComponent Clamp, vAnti-Synthesis and vAntithesis). vAbliterate removes a direction from what attention and MLPs write over a span of blocks, vMorph is fitted to a direction's texts and changes what the blocks write on them, and vNeuron edits named MLP neurons. The other two, vEntropy and vPeak share, are meters. Each unit declares the settings at which it changes nothing, and the tests check that at those settings the stream comes back unchanged. The <a href="units.html">units page</a> gives each unit's parameters, ranges and neutral values, its help text and the function it runs.</p>
       <figure class="diagram">
         <a href="img/units.svg"><img src="img/units.svg" width="2698" height="726" loading="lazy" alt="The built-in units drawn as strips on a mixing desk at the settings of their example lines: vNorm Shrink, vTanh Squash, vLookback, vRunning Average, vQuantise, vRotate and vPrincipal Bands, each with what it needs from a host below it."></a>
         <figcaption><b>The Core Collection as strips</b>, at the settings of their example lines, with what each needs from a host. The green mark on a knob or fader is its neutral value. Drawn from the manifests by <code>tools/build_site.py</code>.</figcaption>
@@ -100,6 +100,8 @@
         <a class="card" href="units.html#erosion"><h3><span class="vpre">v</span>Quantise</h3><p>Quantises the stream to few levels, or holds it over several positions.</p><span class="after">stream · needs stream, ordered, stats</span></a>
         <a class="card" href="units.html#shifter"><h3><span class="vpre">v</span>Rotate</h3><p>Rotates the stream in the plane of two directions.</p><span class="after">stream · needs stream, directions</span></a>
         <a class="card" href="units.html#eq"><h3><span class="vpre">v</span>Principal Bands</h3><p>Scales three bands of the stream&#x27;s principal directions: low, mid, high.</p><span class="after">stream · needs stream, stats, pca</span></a>
+        <a class="card" href="units.html#antisynthesis"><h3><span class="vpre">v</span>Anti-Synthesis</h3><p>Pushes each position away from a decaying average of the positions before it.</p><span class="after">stream · needs stream, ordered</span></a>
+        <a class="card" href="units.html#antithesis"><h3><span class="vpre">v</span>Antithesis</h3><p>Turns the stream into its opposite along its first principal directions.</p><span class="after">stream · needs stream, ordered, stats, pca</span></a>
         <a class="card" href="units.html#beatrepeat"><h3><span class="vpre">v</span>Position Repeat</h3><p>In every run of positions, replays the stream of the few positions before over the last few: a stutter.</p><span class="after">stream · needs stream, ordered</span></a>
         <a class="card" href="units.html#gate"><h3><span class="vpre">v</span>Sparsify</h3><p>Keeps only each position&#x27;s largest components and zeroes the rest, making the stream sparse.</p><span class="after">stream · needs stream</span></a>
         <a class="card" href="units.html#limiter"><h3><span class="vpre">v</span>Component Clamp</h3><p>Clamps each position&#x27;s largest components at a ceiling set by a quantile of their sizes.</p><span class="after">stream · inspired by the winsorization of Heretic and OBLITERATUS · needs stream</span></a>
@@ -112,7 +114,7 @@
 <!-- units:end -->
       </div>
       <h3 class="look-h">Two versions: VAU text and VAU audio</h3>
-      <p>The Core Collection is <a href="units.html">VAU text</a>: the units as they are written, for language models, each with a figure of what it does to GPT-2 small. <a href="audio.html">VAU audio</a> is the Audio Collection: thirteen of the same units, tuned for an audio model, with the names, defaults, ranges and placements that were found to work on Magenta RT 2 small, where a position is a 40 ms frame and the first position holds no attention sink (so the units that leave a language model's sink alone bend it like any other). Position Repeat is Frame Repeat there, Lookback and Running Average keep the stream's size, Abliterate's strength runs to 6, and each setting records the part of its range in which the sound held. The files and the edits are the same, with one file saying what differs; a host loads it with <code>vau.Registry(collection="audio")</code>, and a host whose model runs in MLX can use <code>vau.mlx</code>, MLX versions of three units' edits. The audio page has each unit's sweep on the model to listen to (<a href="spec.html#5h-the-audio-collection-and-mlx-versions">SPEC.md, section 5h</a>).</p>
+      <p>The Core Collection is <a href="units.html">VAU text</a>: the units as they are written, for language models, each with a figure of what it does to GPT-2 small. <a href="audio.html">VAU audio</a> is the Audio Collection: fifteen of the same units, tuned for an audio model, with the names, defaults, ranges and placements that were found to work on Magenta RT 2 small, where a position is a 40 ms frame and the first position holds no attention sink (so the units that leave a language model's sink alone bend it like any other). Position Repeat is Frame Repeat there, Lookback and Running Average keep the stream's size, Abliterate's strength runs to 6, and each setting records the part of its range in which the sound held. The files and the edits are the same, with one file saying what differs; a host loads it with <code>vau.Registry(collection="audio")</code>, and a host whose model runs in MLX can use <code>vau.mlx</code>, MLX versions of three units' edits. The audio page has each unit's sweep on the model to listen to (<a href="spec.html#5h-the-audio-collection-and-mlx-versions">SPEC.md, section 5h</a>).</p>
       <h3 class="look-h">Presets, by model</h3>
       <p>Presets are kept by model, since a setting that bends one model well can silence another. The first set was measured on Magenta RT 2 small, a music model, and has 75 presets for twelve units. Each preset was searched for on six seeds and kept only if it broke the sound on none of ten others (the seeds it was not chosen on), and each unit has a start preset, where a host should begin it on that model. A host that names its model gets the presets with its units; the <a href="audio.html">audio page</a> lists them under each unit (<a href="spec.html#5g-presets-by-model">SPEC.md, section 5g</a>).</p>
       <h3 class="look-h">The collection's look</h3>
@@ -215,7 +217,7 @@ print(conformance(unit) or <span class="s">"passes"</span>)</code></pre></div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p>Vector Abliteration Units 0.3.2 (VAU 1) · David M. Berry, University of Sussex · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a></p></div>
+    <div class="wrap"><p>Vector Abliteration Units 0.3.3 (VAU 1) · David M. Berry, University of Sussex · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a></p></div>
   </footer>
 
   <script src="site.js"></script>

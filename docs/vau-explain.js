@@ -1,4 +1,4 @@
-// Built by tools/build_site.py from the files VAU ships: vau/explain/explain.js, vau/units/compressor.explain.js, vau/units/saturator.explain.js, vau/units/delay.explain.js, vau/units/reverb.explain.js, vau/units/erosion.explain.js, vau/units/shifter.explain.js, vau/units/eq.explain.js, vau/units/beatrepeat.explain.js, vau/units/gate.explain.js, vau/units/limiter.explain.js, vau/units/multiband.explain.js, vau/units/morph.explain.js, vau/units/abliterate.explain.js, vau/units/neuron.explain.js, vau/units/entropy.explain.js, vau/units/peakshare.explain.js.
+// Built by tools/build_site.py from the files VAU ships: vau/explain/explain.js, vau/units/compressor.explain.js, vau/units/saturator.explain.js, vau/units/delay.explain.js, vau/units/reverb.explain.js, vau/units/erosion.explain.js, vau/units/shifter.explain.js, vau/units/eq.explain.js, vau/units/antisynthesis.explain.js, vau/units/antithesis.explain.js, vau/units/beatrepeat.explain.js, vau/units/gate.explain.js, vau/units/limiter.explain.js, vau/units/multiband.explain.js, vau/units/morph.explain.js, vau/units/abliterate.explain.js, vau/units/neuron.explain.js, vau/units/entropy.explain.js, vau/units/peakshare.explain.js.
 
 // ---- vau/explain/explain.js
 // Vector Abliteration Units: the explainer runtime.
@@ -594,6 +594,81 @@
     [1, 8, 64, 768].forEach(function (r) { s += L(lx(r), Y0, lx(r), Y0 + 4, "s-dim") + TM(lx(r), Y0 + 15, String(r), "f-dim t-xs"); });
     s += T(8, 202, "principal direction, ranked by spread (log scale)", "f-dim t-xs");
     return { svg: s, read: "low " + f2(g[0]) + " · mid " + f2(g[1]) + " · high " + f2(g[2]) + "    x = h − μ;  h' = h + Σ (gain − 1) · x Vᵀ V over each band", setting: st.i };
+  } });
+})(window.VAUExplain);
+
+// ---- vau/units/antisynthesis.explain.js
+// Vector Abliteration Units: the Anti-Synthesis unit's explainer, an animated figure of what antisynthesis.py computes.
+// Copyright (C) 2026 David M. Berry. SPDX-License-Identifier: GPL-3.0-or-later
+// Drawn by the explainer runtime (vau/explain/explain.js), which must be loaded first.
+(function (X) {
+  "use strict";
+  if (!X) return;
+  var H = X.h, T = H.T, TM = H.TM, R = H.R, L = H.L, clamp = H.clamp, arc = H.arc, cells = H.cells;
+
+  /* ---------- Anti-Synthesis: a push away from the decaying average of the earlier positions ---------- */
+  X.register("antisynthesis", {
+    caption: "The highlighted position is pushed away from avg, a running average of the positions before it, by "
+      + "amount times its difference from that average, capped at limit times its own length. The bars under the "
+      + "cells are each earlier position's weight in the average, which falls by <i>decay</i> at each step back: "
+      + "<code>h'[p] = h[p] + amount · (h[p] − avg[p − 1])</code>.",
+    examples: "memory (decay) 0.9, 0.5 and 0.99",
+    still: 9 * 800, draw: function (t) {
+    var decays = [0.9, 0.5, 0.99], dc = decays[Math.floor(t / 12000) % 3], amount = 0.5;
+    var p = 1 + Math.floor((t % 12000) / 800), NP = 16, y = 74, s = "", i;
+    function cx(i) { return 26 + i * 23.2; }
+    function wt(i) {                          // the weight of h[i] in avg[p − 1]
+      if (p < 2 || i < 1 || i > p - 1) return 0;
+      return i === 1 ? Math.pow(dc, p - 2) : (1 - dc) * Math.pow(dc, p - 1 - i);
+    }
+    for (i = 1; i < p; i++) s += arc(cx(i), cx(p), y - 15, Math.min(26, 6 + (cx(p) - cx(i)) * 0.09), "s-acc", 1 + 2 * wt(i), clamp(wt(i), 0.08, 0.9));
+    s = cells(s, y, p, NP, cx, 19, wt);
+    if (p >= 2) s += L(cx(p), y - 30, cx(p) + 16, y - 30, "s-acc") + T(cx(p) + 19, y - 27, "away", "f-dim t-xs");
+    s += L(10, 160, 394, 160, "s-line");
+    for (i = 1; i < p; i++) s += R(cx(i) - 6, 160, 12, -wt(i) * 62, "f-acc", ' opacity="0.85"');
+    s += TM(cx(0), y + 30, "sink", "f-dim t-xs");
+    s += T(8, 178, "weight of each earlier position in avg[p − 1]", "f-dim t-xs");
+    s += T(8, 196, "one cell per position →", "f-dim t-xs");
+    var read = "decay " + dc + " · amount " + amount + "    " + (p < 2 ? "position 1 has nothing before it but the sink: unchanged" :
+      "h'[" + p + "] = h[" + p + "] + " + amount + " · (h[" + p + "] − avg[" + (p - 1) + "]),   avg[p] = decay · avg[p − 1] + (1 − decay) · h[p]");
+    return { svg: s, read: read, setting: Math.floor(t / 12000) % 3 };
+  } });
+})(window.VAUExplain);
+
+// ---- vau/units/antithesis.explain.js
+// Vector Abliteration Units: the Antithesis unit's explainer, an animated figure of what antithesis.py computes.
+// Copyright (C) 2026 David M. Berry. SPDX-License-Identifier: GPL-3.0-or-later
+// Drawn by the explainer runtime (vau/explain/explain.js), which must be loaded first.
+(function (X) {
+  "use strict";
+  if (!X) return;
+  var H = X.h, T = H.T, TM = H.TM, R = H.R, L = H.L, f2 = H.f2, gauss = H.gauss, lerp = H.lerp, stage = H.stage;
+
+  /* ---------- Antithesis: a reflection through the mean along the first principal directions ---------- */
+  var N = 32, K = 8;
+  function cx(i) { return 30 + i * 11.4; }
+  function val(i) { return gauss(i + 5) * 46 * Math.exp(-i / 14); }   // the stream less the mean, falling with rank
+  X.register("antithesis", {
+    caption: "The stream less its corpus mean, along the layer's principal directions ranked by spread; the "
+      + "outlines are the stream as it was. Along the first <i>axes</i> directions (shaded) it is reflected "
+      + "through the mean: <code>h' = h − 2a · x Vᵀ V</code>. At amount 0.5 those coordinates sit at the mean, "
+      + "at 1 on its other side; the rest are left as they are.",
+    examples: "amount 0, 0.5 and 1, axes 8",
+    still: 3000 * 2 + 1500, draw: function (t) {
+    var AS = [0, 0.5, 1], st = stage(t, 3, 3000, 900), a = lerp(AS[st.prev], AS[st.i], st.k);
+    var Y = 104, s = "", i;
+    s += R(cx(0) - 6, 26, cx(K - 1) - cx(0) + 12, 156, "f-acc", ' opacity="0.07"');
+    s += T(cx(0) - 4, 20, "axes 1 to " + K + ": reflected", "f-acc t-s");
+    s += T(214, 20, "the rest: unchanged", "f-dim t-s");
+    s += L(24, Y, 396, Y, "s-line");
+    for (i = 0; i < N; i++) {
+      var v = val(i), w = i < K ? v * (1 - 2 * a) : v;
+      s += R(cx(i) - 4, Y, 8, -v, "s-line", ' fill="none" opacity="0.6"');
+      s += R(cx(i) - 4, Y, 8, -w, i < K ? "f-acc" : "f-dim", ' opacity="0.85"');
+    }
+    s += TM(210, 196, "principal directions, ranked by spread →", "f-dim t-xs");
+    s += T(392 - 40, Y - 4, "mean", "f-dim t-xs");
+    return { svg: s, read: "amount " + f2(a) + "    h' = h − " + f2(2 * a) + " · x V₁₋₈ᵀ V₁₋₈", setting: st.i };
   } });
 })(window.VAUExplain);
 

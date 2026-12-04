@@ -524,6 +524,34 @@
      58.261
     ]
    }
+  ],
+  "antisynthesis": [
+   {
+    "chain": "antisynthesis layer=6 decay=0.9 limit=0.5 amount=0.5",
+    "text": " that there was a chance at some sort of discovery that may lead to something else.\n\n\"If you get a whiff of this stuff, you"
+   },
+   {
+    "chain": "antisynthesis layer=6 decay=0.5 limit=0.5 amount=0.5",
+    "text": " that there are a number of important books that have been written about the history of the U.S. in the early 1900s. It is not"
+   },
+   {
+    "chain": "antisynthesis layer=6 decay=0.99 limit=0.5 amount=0.5",
+    "text": " that there was a chance at some sort of discovery that may lead to something better than the usual kind of things that we've heard about.\n\n"
+   }
+  ],
+  "antithesis": [
+   {
+    "chain": "antithesis layer=6 axes=8 amount=0",
+    "text": " that there are a number of important books that have been written about the history of the U.S. in the 1800s. Here are three books"
+   },
+   {
+    "chain": "antithesis layer=6 axes=8 amount=0.5",
+    "text": " that there are a number of different ways that you can view the history of a site. folders can be used for specific content, for example, for"
+   },
+   {
+    "chain": "antithesis layer=6 axes=8 amount=1",
+    "text": ":),\" a, at inlators,:, \"will\" and and, \"to\" or, \"will\" and,\n\n"
+   }
   ]
  }
 }

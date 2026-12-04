@@ -62,7 +62,7 @@ esc = html.escape
 # The page around the content
 # ---------------------------------------------------------------------------------------------
 
-NUMWORD = {11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen"}
+NUMWORD = {11: "eleven", 12: "twelve", 13: "thirteen", 14: "fourteen", 15: "fifteen", 16: "sixteen", 17: "seventeen", 18: "eighteen", 19: "nineteen", 20: "twenty"}
 NAV = [("index.html", "Home"), ("spec.html", "The standard"), ("units.html", "Text"), ("audio.html", "Audio"), (REPO, "GitHub")]
 MOON = ('<svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" '
         'stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>')
@@ -472,7 +472,7 @@ def build_units():
     <div class="wrap">
       <p>Each section below is built from the unit's manifest (its <code>UNIT</code> dict) and its <code>code(u)</code> by <code>tools/build_site.py</code>, which also runs <code>vau.testing.conformance</code> on it. Neutral is the value at which the unit changes nothing; a unit set to all its neutral values leaves the model's output as it was.</p>
       <figure class="diagram">
-        <a href="img/units.svg"><img src="img/units.svg" width="2698" height="726" alt="The sixteen units of the Core Collection drawn as strips on a desk, at their example settings: each with the top line a host draws, and its card in the look of the collection, with its knobs, its fader where it has one, and below it what it needs from a host."></a>
+        <a href="img/units.svg"><img src="img/units.svg" width="2698" height="726" alt="The eighteen units of the Core Collection drawn as strips on a desk, at their example settings: each with the top line a host draws, and its card in the look of the collection, with its knobs, its fader where it has one, and below it what it needs from a host."></a>
         <figcaption><b>The Core Collection as strips</b>, at the settings of their example lines; the green mark on a knob or fader is its neutral value.</figcaption>
       </figure>
       <nav class="unit-index" aria-label="Units">
@@ -482,9 +482,9 @@ def build_units():
     </div>"""
     (DOCS / "units.html").write_text(page(
         "units.html", "VAU text · Vector Abliteration Units",
-        "The Core Collection, the sixteen Vector Abliteration Units the package ships, from their manifests: what each does, its parameters with their ranges and neutral values, and what it needs from a host.",
+        "The Core Collection, the eighteen Vector Abliteration Units the package ships, from their manifests: what each does, its parameters with their ranges and neutral values, and what it needs from a host.",
         f"VAU text · the Core Collection · {len(us)} units in VAU {vau.__version__}", "VAU text",
-        "The sixteen units the package ships, the Core Collection, on a language model: effects that act on the stream, units that act inside a block, and meters. Each is one file in <code>src/vau/units/</code>, and each figure animates the change its code makes on GPT-2 small. The same units tuned for an audio model are in <a href=\"audio.html\">VAU audio</a>.",
+        "The eighteen units the package ships, the Core Collection, on a language model: effects that act on the stream, units that act inside a block, and meters. Each is one file in <code>src/vau/units/</code>, and each figure animates the change its code makes on GPT-2 small. The same units tuned for an audio model are in <a href=\"audio.html\">VAU audio</a>.",
         content, scripts=["vau-explain.js", "vau-catalogue.js", "vau-card.js", "vau-cards.js"], styles=["vau-explain.css", "vau-card.css", "vau-core.css"]), encoding="utf-8")
     return us
 

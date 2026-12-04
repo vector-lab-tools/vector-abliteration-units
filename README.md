@@ -11,7 +11,7 @@
 
 **Author:** David M. Berry  
 **Institution:** University of Sussex  
-**Version:** 0.3.2 (VAU 1), in development  
+**Version:** 0.3.3 (VAU 1), in development  
 **Licence:** GNU General Public License, version 3 or later (GPL-3.0-or-later). See `LICENSE`.  
 **Site:** <https://vector-lab-tools.github.io/vector-abliteration-units/>, the standard, the built-in units and the figures (from `docs/`)
 
@@ -46,7 +46,7 @@ The standard is in [SPEC.md](SPEC.md), and on the [site](https://vector-lab-tool
 
 ## The Core Collection
 
-<p><a href="docs/img/units.svg"><img src="docs/img/units.svg" width="100%" alt="The sixteen built-in units drawn as strips on a mixing desk at the settings of their example lines, each with what it needs from a host below it."></a></p>
+<p><a href="docs/img/units.svg"><img src="docs/img/units.svg" width="100%" alt="The eighteen built-in units drawn as strips on a mixing desk at the settings of their example lines, each with what it needs from a host below it."></a></p>
 
 The Core Collection's units as strips, at the settings of their example lines, with what each needs from a host; the green mark on a knob or fader is its neutral value. The [VAU text page](https://vector-lab-tools.github.io/vector-abliteration-units/units.html) gives each one's parameters, ranges, neutral values, help and code.
 
@@ -66,6 +66,8 @@ The Core Collection's units as strips, at the settings of their example lines, w
 | vSparsify | Keeps only each position's largest components and zeroes the rest | stream |
 | vPosition Repeat | Replays the stream of the positions before over the last few of each run: a stutter | stream, ordered |
 | vBand Shrink | Compresses the stream separately in three bands of its principal directions | stream, stats, pca |
+| vAnti-Synthesis | Pushes each position away from a decaying average of the positions before it | stream, ordered |
+| vAntithesis | Turns the stream into its opposite along its first principal directions, held or swinging over time | stream, ordered, stats, pca |
 | vAbliterate | Removes a direction from what attention and MLPs write, with a strength that peaks at one block and tapers (Heretic's kernel, OBLITERATUS's bell, Lai's projected and norm-preserving variants) | output, stats, directions |
 | vMorph | A learned low-rank change to what attention and MLPs write, fitted to move one side of a direction's texts toward the other (inspired by Arbitrary-Rank Ablation) | output, texts, contrasts, directions |
 
@@ -118,7 +120,7 @@ The built-in units are the **Core Collection**. A host draws each unit's strip w
 
 ```python
 import vau
-reg = vau.Registry(collection="audio").load()      # 13 units: the Core effects, tuned for audio
+reg = vau.Registry(collection="audio").load()      # 15 units: the Core effects, tuned for audio
 cat = reg.catalogue(caps)                           # carries the model it was tuned on and its presets
 ```
 

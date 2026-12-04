@@ -39,7 +39,8 @@
       "units": [
         "delay",
         "reverb",
-        "beatrepeat"
+        "beatrepeat",
+        "antisynthesis"
       ]
     },
     {
@@ -68,7 +69,8 @@
       "units": [
         "eq",
         "multiband",
-        "shifter"
+        "shifter",
+        "antithesis"
       ]
     },
     {

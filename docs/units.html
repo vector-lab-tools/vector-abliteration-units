@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>VAU text · Vector Abliteration Units</title>
-  <meta name="description" content="The Core Collection, the sixteen Vector Abliteration Units the package ships, from their manifests: what each does, its parameters with their ranges and neutral values, and what it needs from a host.">
+  <meta name="description" content="The Core Collection, the eighteen Vector Abliteration Units the package ships, from their manifests: what each does, its parameters with their ranges and neutral values, and what it needs from a host.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <meta name="theme-color" content="#f3f2ee">
   <meta property="og:title" content="VAU text · Vector Abliteration Units">
-  <meta property="og:description" content="The Core Collection, the sixteen Vector Abliteration Units the package ships, from their manifests: what each does, its parameters with their ranges and neutral values, and what it needs from a host.">
+  <meta property="og:description" content="The Core Collection, the eighteen Vector Abliteration Units the package ships, from their manifests: what each does, its parameters with their ranges and neutral values, and what it needs from a host.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vector-lab-tools.github.io/vector-abliteration-units/units.html">
   <script>(function(){try{var t=localStorage.getItem('vau-theme');if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
@@ -47,9 +47,9 @@
 
   <section class="hero doc-hero">
     <div class="wrap hero-inner">
-      <span class="kicker">VAU text · the Core Collection · 16 units in VAU 0.3.2</span>
+      <span class="kicker">VAU text · the Core Collection · 18 units in VAU 0.3.3</span>
       <h1>VAU text</h1>
-      <p class="tagline">The sixteen units the package ships, the Core Collection, on a language model: effects that act on the stream, units that act inside a block, and meters. Each is one file in <code>src/vau/units/</code>, and each figure animates the change its code makes on GPT-2 small. The same units tuned for an audio model are in <a href="audio.html">VAU audio</a>.</p>
+      <p class="tagline">The eighteen units the package ships, the Core Collection, on a language model: effects that act on the stream, units that act inside a block, and meters. Each is one file in <code>src/vau/units/</code>, and each figure animates the change its code makes on GPT-2 small. The same units tuned for an audio model are in <a href="audio.html">VAU audio</a>.</p>
     </div>
   </section>
 
@@ -58,7 +58,7 @@
     <div class="wrap">
       <p>Each section below is built from the unit's manifest (its <code>UNIT</code> dict) and its <code>code(u)</code> by <code>tools/build_site.py</code>, which also runs <code>vau.testing.conformance</code> on it. Neutral is the value at which the unit changes nothing; a unit set to all its neutral values leaves the model's output as it was.</p>
       <figure class="diagram">
-        <a href="img/units.svg"><img src="img/units.svg" width="2698" height="726" alt="The sixteen units of the Core Collection drawn as strips on a desk, at their example settings: each with the top line a host draws, and its card in the look of the collection, with its knobs, its fader where it has one, and below it what it needs from a host."></a>
+        <a href="img/units.svg"><img src="img/units.svg" width="2698" height="726" alt="The eighteen units of the Core Collection drawn as strips on a desk, at their example settings: each with the top line a host draws, and its card in the look of the collection, with its knobs, its fader where it has one, and below it what it needs from a host."></a>
         <figcaption><b>The Core Collection as strips</b>, at the settings of their example lines; the green mark on a knob or fader is its neutral value.</figcaption>
       </figure>
       <nav class="unit-index" aria-label="Units">
@@ -70,6 +70,8 @@
         <a href="#erosion">vQuantise</a>
         <a href="#shifter">vRotate</a>
         <a href="#eq">vPrincipal Bands</a>
+        <a href="#antisynthesis">vAnti-Synthesis</a>
+        <a href="#antithesis">vAntithesis</a>
         <a href="#beatrepeat">vPosition Repeat</a>
         <a href="#gate">vSparsify</a>
         <a href="#limiter">vComponent Clamp</a>
@@ -417,6 +419,114 @@
             if g != 1.0:
                 x = x + (g - 1.0) * ((xc @ v.T) @ v)
         return x.to(h.dtype)
+    return edit</code></pre></div>
+        </details>
+      </article>
+      <article class="unit reveal" id="antisynthesis">
+        <div class="unit-top">
+          <figure class="uc"><div class="uc-strip"><div class="uc-top"><span class="uc-led"></span><b><i class="vpre">v</i>Anti-Synth</b></div><div class="uc-card" data-vau-card="antisynthesis" data-values="{&quot;decay&quot;: &quot;0.9&quot;, &quot;limit&quot;: &quot;0.5&quot;, &quot;amount&quot;: &quot;0.5&quot;, &quot;_target&quot;: [&quot;layer&quot;, &quot;6&quot;]}"></div></div><p class="uc-hint">When a control is turned, the figure shows GPT-2 small at the nearest setting it was run at.</p></figure>
+          <div class="unit-main">
+            <div class="unit-head"><h2><span class="vpre">v</span>Anti-Synthesis</h2><span class="id">antisynthesis</span><span class="space-tag" title="What it transforms (its space, SPEC section 4)">stream</span></div>
+            <p class="what">Pushes each position away from a decaying average of the positions before it</p>
+            <div class="vx-slot" data-vau-explain="antisynthesis" data-title="vAnti-Synthesis"></div>
+          </div>
+        </div>
+        <details class="unit-more">
+        <summary>Parameters, help and code</summary>
+        <dl class="facts">
+          <dt>Example</dt><dd><code>antisynthesis layer=6 decay=0.9 limit=0.5 amount=0.5</code></dd>
+          
+          <dt>Needs</dt><dd><span class="chip" title="a sequence of vectors through the stack, one per position (an LLM&#x27;s residual stream)">stream</span><span class="chip" title="positions in order, so that a position can draw on earlier ones">ordered</span></dd>
+          <dt>Kind</dt><dd>category <code>effect</code>, level <code>model</code>, site <code>stream</code>, space <code>stream</code>, axis <code>ordered</code>, targets <code>layer</code></dd>
+          <dt>Functions</dt><dd><code>edit</code>, <code>code</code></dd>
+          <dt>File</dt><dd><a href="https://github.com/vector-lab-tools/vector-abliteration-units/blob/main/src/vau/units/antisynthesis.py"><code>src/vau/units/antisynthesis.py</code></a>, version 1.0, David M. Berry, GPL-3.0-or-later</dd>
+          <dt>Conformance</dt><dd>passes <code>vau.testing.conformance</code></dd>
+        </dl>
+        <h3>Parameters</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Key</th><th>Label</th><th>Kind</th><th>Range</th><th>Default</th><th>Step</th><th>Neutral</th><th>Tip</th></tr></thead>
+          <tbody>
+            <tr><td><code>decay</code></td><td>Memory</td><td>knob</td><td>0 to 0.999</td><td>0.9</td><td></td><td></td><td class="tip"><code>avg[p] = decay · avg[p − 1] + (1 − decay) · h[p]</code></td></tr><tr><td><code>limit</code></td><td>Limit</td><td>knob</td><td>0.05 to 1</td><td>0.5</td><td></td><td></td><td class="tip"><code>the push is at most limit · ‖h[p]‖</code></td></tr><tr class="fader-row"><td><code>amount</code></td><td>Amount</td><td>fader</td><td>0 to 2</td><td>0.5</td><td>0.01</td><td>0</td><td class="tip"><code>h&#x27;[p] = h[p] + amount · (h[p] − avg[p − 1])</code></td></tr>
+          </tbody>
+        </table></div>
+        <h3>Help</h3>
+        <p class="help">Keeps a running average of the earlier positions, each step keeping <i>decay</i> of the last average, and adds to each position <i>amount</i> times its difference from that average. The average is what the stream has settled into so far, and the push takes each position further from it, so the layers after the unit receive a stream that does not settle. The push is capped at <i>limit</i> times the length of the stream at that position. The average is taken from the stream before the push. Where the model has an attention sink at the first position, that position is neither changed nor drawn on. Amount 0 is neutral.<p>The name comes from the dialectic of thesis, antithesis and synthesis: the running average stands for the synthesis of what came before, and the unit pushes each new position against it. With a short memory it sharpens change from one position to the next; with a long one it pushes away from the whole of what has been heard. Running Average, with the same memory, pulls the other way.</p></p>
+        
+        <h3>What runs, for the example line</h3>
+<div class="term"><div class="label"><span class="raw">antisynthesis layer=6 decay=0.9 limit=0.5 amount=0.5</span><span>code(u)</span></div><pre><code>antisynthesis_edit(decay=0.9, limit=0.5, amount=0.5, avg={})</code></pre></div>
+<div class="term"><div class="label"><span class="raw">antisynthesis.py</span><span>The function it uses</span></div><pre><code>def antisynthesis_edit(decay: float, limit: float, amount: float, avg: Dict[int, torch.Tensor], first: int = 1):
+    &quot;&quot;&quot;Adds `amount` times each position&#x27;s difference from a decaying average of the positions
+    before it (avg): the average at a position is `decay` times the average before it plus
+    (1 - decay) times the stream there, unchanged. The push is scaled down, where it is longer,
+    to `limit` times the length of the stream at that position. `first` is the first position
+    bent (1 where position 0 is an attention sink, else 0); only the last position&#x27;s average is
+    kept.&quot;&quot;&quot;
+    def edit(h, pos):
+        x = h.float()
+        out = x.clone()
+        for j, p in enumerate(pos.tolist()):
+            prev = avg.get(p - 1) if p - 1 &gt;= first else None
+            if p &gt;= first:
+                avg[p] = (decay * prev + (1 - decay) * x[0, j]) if prev is not None else x[0, j].clone()
+            if prev is not None and amount != 0:
+                push = amount * (x[0, j] - prev)
+                n, cap = torch.linalg.vector_norm(push), limit * torch.linalg.vector_norm(x[0, j])
+                if n &gt; cap:
+                    push = push * (cap / n)
+                out[0, j] = x[0, j] + push
+            avg.pop(p - 1, None)
+        return out.to(h.dtype)
+    return edit</code></pre></div>
+        </details>
+      </article>
+      <article class="unit reveal" id="antithesis">
+        <div class="unit-top">
+          <figure class="uc"><div class="uc-strip"><div class="uc-top"><span class="uc-led"></span><b><i class="vpre">v</i>Antithesis</b></div><div class="uc-card" data-vau-card="antithesis" data-values="{&quot;axes&quot;: &quot;8&quot;, &quot;swing&quot;: &quot;0&quot;, &quot;amount&quot;: &quot;1&quot;, &quot;_target&quot;: [&quot;layer&quot;, &quot;6&quot;]}"></div></div><p class="uc-hint">When a control is turned, the figure shows GPT-2 small at the nearest setting it was run at.</p></figure>
+          <div class="unit-main">
+            <div class="unit-head"><h2><span class="vpre">v</span>Antithesis</h2><span class="id">antithesis</span><span class="space-tag" title="What it transforms (its space, SPEC section 4)">stream</span></div>
+            <p class="what">Turns the stream into its opposite along its first principal directions</p>
+            <div class="vx-slot" data-vau-explain="antithesis" data-title="vAntithesis"></div>
+          </div>
+        </div>
+        <details class="unit-more">
+        <summary>Parameters, help and code</summary>
+        <dl class="facts">
+          <dt>Example</dt><dd><code>antithesis layer=6 axes=8 swing=0 amount=1</code></dd>
+          
+          <dt>Needs</dt><dd><span class="chip" title="a sequence of vectors through the stack, one per position (an LLM&#x27;s residual stream)">stream</span><span class="chip" title="positions in order, so that a position can draw on earlier ones">ordered</span><span class="chip" title="each layer&#x27;s mean, per-dimension spread and mean size over a reference set">stats</span><span class="chip" title="each layer&#x27;s principal directions over a reference set">pca</span></dd>
+          <dt>Kind</dt><dd>category <code>effect</code>, level <code>model</code>, site <code>stream</code>, space <code>stream</code>, axis <code>ordered</code>, targets <code>layer</code></dd>
+          <dt>Functions</dt><dd><code>prepare</code>, <code>edit</code>, <code>code</code></dd>
+          <dt>File</dt><dd><a href="https://github.com/vector-lab-tools/vector-abliteration-units/blob/main/src/vau/units/antithesis.py"><code>src/vau/units/antithesis.py</code></a>, version 1.0, David M. Berry, GPL-3.0-or-later</dd>
+          <dt>Conformance</dt><dd>passes <code>vau.testing.conformance</code></dd>
+        </dl>
+        <h3>Parameters</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Key</th><th>Label</th><th>Kind</th><th>Range</th><th>Default</th><th>Step</th><th>Neutral</th><th>Tip</th></tr></thead>
+          <tbody>
+            <tr><td><code>axes</code></td><td>Axes</td><td>int</td><td>1 to 64</td><td>8</td><td></td><td></td><td class="tip"><code>the first k principal directions, V₁₋ₖ</code></td></tr><tr><td><code>swing</code></td><td>Swing</td><td>int</td><td>0 to 128</td><td>0</td><td></td><td>0</td><td class="tip"><code>a[p] = amount · (1 − cos(π p / swing)) / 2  (0: a = amount at every position)</code></td></tr><tr class="fader-row"><td><code>amount</code></td><td>Amount</td><td>fader</td><td>0 to 1</td><td>1</td><td>0.01</td><td>0</td><td class="tip"><code>x = h − μ;  h&#x27; = h − 2a · x V₁₋ₖᵀ V₁₋ₖ</code></td></tr>
+          </tbody>
+        </table></div>
+        <h3>Help</h3>
+        <p class="help">Reflects the stream through the reference set's mean along its first <i>axes</i> principal directions at that layer, the directions in which the stream varies most, and leaves the rest as it is. At amount 1 the stream's place along each of those directions is turned to the opposite side of the mean; at 0.5 it is set to the mean; at 0 nothing changes. <i>Swing</i> moves between the stream and its opposite over time: the amount rises from 0 to its setting over <i>swing</i> positions and falls back over the next <i>swing</i>, on a cosine. Swing 0 holds the amount. Where the model has an attention sink at the first position, that position is left as it is. Amount 0 is neutral.<p>Antithesis acts at each position by itself, with no memory of the others: it negates what the stream states there. Anti-Synthesis acts along time, against the average of what came before.</p></p>
+        
+        <h3>What runs, for the example line</h3>
+<div class="term"><div class="label"><span class="raw">antithesis layer=6 axes=8 swing=0 amount=1</span><span>code(u)</span></div><pre><code>antithesis_edit(corpus_mean[layer], principal_directions(layer)[:8], amount=1, swing=0)
+<span class="c"># the mean and the principal directions are measured over the reference set, model unchanged</span></code></pre></div>
+<div class="term"><div class="label"><span class="raw">antithesis.py</span><span>The function it uses</span></div><pre><code>def antithesis_edit(mean: torch.Tensor, v: torch.Tensor, amount: float, swing: int = 0, first: int = 1):
+    &quot;&quot;&quot;Reflects the stream (less the corpus mean) along the principal directions `v` (one per row):
+    h&#x27; = h - 2a · (x vᵀ) v, where a is `amount`, or with `swing` &gt; 0 swings on a cosine from 0 at
+    position 0 to `amount` at position `swing` and back, with a period of 2 · swing positions.
+    `first` is the first position bent: 1 where position 0 is an attention sink, else 0.&quot;&quot;&quot;
+    def edit(h, pos):
+        x = h.float()
+        if amount == 0:
+            return h
+        p = pos.view(1, -1, 1).float()
+        a = amount * (1 - torch.cos(math.pi * p / swing)) / 2 if swing &gt; 0 else torch.full_like(p, amount)
+        if first:
+            a = torch.where(p &lt; first, torch.zeros_like(a), a)
+        out = x - 2 * a * (((x - mean) @ v.T) @ v)
+        return out.to(h.dtype)
     return edit</code></pre></div>
         </details>
       </article>
@@ -951,12 +1061,12 @@ def unit_direction(v: torch.Tensor, mean: Optional[torch.Tensor]) -&gt; torch.Te
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p>Vector Abliteration Units 0.3.2 (VAU 1) · David M. Berry · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a> · this page built 26 November 2026</p></div>
+    <div class="wrap"><p>Vector Abliteration Units 0.3.3 (VAU 1) · David M. Berry · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a> · this page built 4 December 2026</p></div>
   </footer>
 
   <script src="site.js?v=3bed5fa99f"></script>
-  <script src="vau-explain.js?v=4bc333aae2"></script>
-  <script src="vau-catalogue.js?v=d70272f7a6"></script>
+  <script src="vau-explain.js?v=a6608fec4a"></script>
+  <script src="vau-catalogue.js?v=1f68d65d83"></script>
   <script src="vau-card.js?v=088c6ddfd2"></script>
   <script src="vau-cards.js?v=29684ebbac"></script>
 </body>
