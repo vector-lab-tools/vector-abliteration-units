@@ -494,7 +494,7 @@ def test_the_catalogue_carries_a_models_presets_only_when_the_host_names_that_mo
     assert c["presets"]["model"]["name"] == "Magenta RT 2 small"
     delay = next(e for e in c["units"] if e["id"] == "delay")
     assert delay["start"] == "Feedback Loop" and len(delay["presets"]) == 7
-    assert sum(len(e.get("presets", [])) for e in c["units"]) == 75
+    assert sum(len(e.get("presets", [])) for e in c["units"]) == 89       # 75 in the first set, 14 for Anti-Synthesis and Antithesis
 
 
 # ---- the Audio Collection (SPEC 5h) and vau.mlx

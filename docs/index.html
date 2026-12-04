@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-inner">
-      <span class="kicker">Vector Lab · shared standard · VAU 1 · version 0.3.3</span>
+      <span class="kicker">Vector Lab · shared standard · VAU 1 · version 0.3.4</span>
       <h1>Vector Abliteration Units</h1>
       <p class="tagline">A standard for units that change, or read, what a model does from inside, and the host that loads and runs them.</p>
       <div class="hero-actions">
@@ -116,7 +116,7 @@
       <h3 class="look-h">Two versions: VAU text and VAU audio</h3>
       <p>The Core Collection is <a href="units.html">VAU text</a>: the units as they are written, for language models, each with a figure of what it does to GPT-2 small. <a href="audio.html">VAU audio</a> is the Audio Collection: fifteen of the same units, tuned for an audio model, with the names, defaults, ranges and placements that were found to work on Magenta RT 2 small, where a position is a 40 ms frame and the first position holds no attention sink (so the units that leave a language model's sink alone bend it like any other). Position Repeat is Frame Repeat there, Lookback and Running Average keep the stream's size, Abliterate's strength runs to 6, and each setting records the part of its range in which the sound held. The files and the edits are the same, with one file saying what differs; a host loads it with <code>vau.Registry(collection="audio")</code>, and a host whose model runs in MLX can use <code>vau.mlx</code>, MLX versions of three units' edits. The audio page has each unit's sweep on the model to listen to (<a href="spec.html#5h-the-audio-collection-and-mlx-versions">SPEC.md, section 5h</a>).</p>
       <h3 class="look-h">Presets, by model</h3>
-      <p>Presets are kept by model, since a setting that bends one model well can silence another. The first set was measured on Magenta RT 2 small, a music model, and has 75 presets for twelve units. Each preset was searched for on six seeds and kept only if it broke the sound on none of ten others (the seeds it was not chosen on), and each unit has a start preset, where a host should begin it on that model. A host that names its model gets the presets with its units; the <a href="audio.html">audio page</a> lists them under each unit (<a href="spec.html#5g-presets-by-model">SPEC.md, section 5g</a>).</p>
+      <p>Presets are kept by model, since a setting that bends one model well can silence another. The first set was measured on Magenta RT 2 small, a music model, and has 75 presets for twelve units; fourteen more, for Anti-Synthesis and Antithesis, were added in 0.3.4 the same way. Each preset was searched for on six seeds and kept only if it broke the sound on none of ten others (the seeds it was not chosen on), and each unit has a start preset, where a host should begin it on that model. A host that names its model gets the presets with its units; the <a href="audio.html">audio page</a> lists them under each unit (<a href="spec.html#5g-presets-by-model">SPEC.md, section 5g</a>).</p>
       <h3 class="look-h">The collection's look</h3>
       <p>The Core Collection has a look of its own, which the package ships as one stylesheet (<code>vau.look_files()</code>, <a href="spec.html#5d-collections-and-their-look-host-presentation">SPEC.md, section 5d</a>): studio hardware, as a photograph would show it. A deep blue enamelled faceplate with chrome screws, black fluted knobs with white pointers in a ring of printed dots, white legends in light capitals, red jewel lights, and meters as backlit amber faces with needles. A host draws each unit's strip with its own frame and top line (power, name, help and output summary, which VAU fills with the unit's help and suggested readings) and puts the unit's controls on a card inside it. On the card of a unit in the collection, marked <code>vau-core</code>, the stylesheet sets the <code>--vu-*</code> properties the host draws with, and the host adds a small VAU at the foot. Other collections can have looks of their own. Below are two units' cards, drawn live by VAU's card runtime as a host would mount them, with knobs and a selector that turn. No model runs on this page, so the cards change only themselves; in a host they change the model, and on the <a href="units.html">units page</a> turning one shows GPT-2 small's text at the nearest setting it was run at.</p>
       <div class="strip-mocks" aria-label="Two units' cards in the Core Collection's look, drawn live by VAU's card runtime: vNorm Shrink, with a layer knob, two knobs and a large threshold knob printed 0 to 10; and vBand Shrink, with a four-way rotary selector for its band and a large threshold knob.">
@@ -217,7 +217,7 @@ print(conformance(unit) or <span class="s">"passes"</span>)</code></pre></div>
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p>Vector Abliteration Units 0.3.3 (VAU 1) · David M. Berry, University of Sussex · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a></p></div>
+    <div class="wrap"><p>Vector Abliteration Units 0.3.4 (VAU 1) · David M. Berry, University of Sussex · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a></p></div>
   </footer>
 
   <script src="site.js"></script>

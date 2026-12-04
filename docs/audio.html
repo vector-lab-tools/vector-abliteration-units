@@ -46,7 +46,7 @@
 
   <section class="hero doc-hero">
     <div class="wrap hero-inner">
-      <span class="kicker">VAU audio · the Audio Collection · 15 units in VAU 0.3.3</span>
+      <span class="kicker">VAU audio · the Audio Collection · 15 units in VAU 0.3.4</span>
       <h1>VAU audio</h1>
       <p class="tagline">Fifteen of the same units, tuned for an audio model, Magenta RT 2 small, and recorded on it. Each has the names, defaults and ranges that work there, the presets measured on the model, and a sweep to listen to. For the units on a language model, see <a href="units.html">VAU text</a>.</p>
     </div>
@@ -174,7 +174,9 @@
         <summary>Tuning, presets and parameters</summary>
         <h3>What the collection changes</h3>
         <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Core Collection</th><th>Audio Collection</th></tr></thead><tbody><tr><td>Keep size (host feature)</td><td>off</td><td>on</td></tr><tr><td>Placement</td><td>6</td><td>6</td></tr></tbody></table></div>
-        
+        <h3>Presets on Magenta RT 2 small</h3>
+<p class="small">6 presets measured on Magenta RT 2 small, a music model. Each was kept only if it broke the output on none of 10 held-out seeds, and the last column gives the measures that moved the same way on those seeds beyond chance. The same line can do something else on another model.</p>
+<div class="table-wrap"><table><thead><tr><th>Preset</th><th>Line</th><th>What it does</th><th>Heard beyond chance</th></tr></thead><tbody><tr><td>Unsettled <span class="chip">start</span></td><td><code>antisynthesis layer=6 decay=0.9 limit=0.5 amount=0.5 keepnorm=1</code></td><td>Each frame pushed away from the average of about the last 0.4 s, at layer 6, kept to size: louder and steadier from frame to frame</td><td>level, spectral shape, frame to frame</td></tr><tr><td>Sharpen</td><td><code>antisynthesis layer=6 decay=0.6 limit=0.3 amount=0.4 keepnorm=1</code></td><td>A short memory (about 0.1 s): each frame pushed away from the few frames just before it, kept to size: louder</td><td>level, spectral shape, frame to frame</td></tr><tr><td>Nudge</td><td><code>antisynthesis layer=6 decay=0.9 limit=0.15 amount=0.3 keepnorm=1</code></td><td>A small push, capped low: the gentlest change, a little louder</td><td>level, spectral shape, frame to frame</td></tr><tr><td>Early Push</td><td><code>antisynthesis layer=2 decay=0.9 limit=0.5 amount=0.5 keepnorm=1</code></td><td>The push at layer 2, early in the model: louder, the spectral shape changed, the brightness kept</td><td>level, spectral shape, frame to frame</td></tr><tr><td>Late Push</td><td><code>antisynthesis layer=10 decay=0.9 limit=0.5 amount=0.8 keepnorm=1</code></td><td>A stronger push at layer 10: louder and brighter</td><td>brightness, level, spectral shape, frame to frame</td></tr><tr><td>Hard Push</td><td><code>antisynthesis layer=4 decay=0.95 limit=0.4 amount=1 keepnorm=1</code></td><td>Amount 1 against about 0.8 s of memory, at layer 4: much louder and brighter</td><td>level, spectral shape, frame to frame</td></tr></tbody></table></div>
         <h3>Parameters</h3>
         <div class="table-wrap"><table>
           <thead><tr><th>Key</th><th>Label</th><th>Range</th><th>Default</th><th>Held on the model</th><th>Tip</th></tr></thead>
@@ -415,7 +417,9 @@
         <summary>Tuning, presets and parameters</summary>
         <h3>What the collection changes</h3>
         <div class="table-wrap"><table><thead><tr><th>Setting</th><th>Core Collection</th><th>Audio Collection</th></tr></thead><tbody><tr><td>Placement</td><td>6</td><td>6</td></tr></tbody></table></div>
-        
+        <h3>Presets on Magenta RT 2 small</h3>
+<p class="small">8 presets measured on Magenta RT 2 small, a music model. Each was kept only if it broke the output on none of 10 held-out seeds, and the last column gives the measures that moved the same way on those seeds beyond chance. The same line can do something else on another model.</p>
+<div class="table-wrap"><table><thead><tr><th>Preset</th><th>Line</th><th>What it does</th><th>Heard beyond chance</th></tr></thead><tbody><tr><td>Negation</td><td><code>antithesis layer=6 axes=8 swing=0 amount=1</code></td><td>The first eight principal directions turned to the other side of the mean, at layer 6: quieter and a little brighter</td><td>brightness, level, spectral shape</td></tr><tr><td>First Axis</td><td><code>antithesis layer=6 axes=1 swing=0 amount=1</code></td><td>Only the first principal direction turned over: the spectral shape changed, the level almost kept</td><td>spectral shape</td></tr><tr><td>To the Mean</td><td><code>antithesis layer=6 axes=8 swing=0 amount=0.5</code></td><td>The first eight directions set to the mean rather than turned over: quieter</td><td>level, spectral shape</td></tr><tr><td>Hint</td><td><code>antithesis layer=6 axes=4 swing=0 amount=0.3</code></td><td>A small turn on four directions: quieter and brighter</td><td>brightness, level, spectral shape</td></tr><tr><td>Dialectic</td><td><code>antithesis layer=6 axes=8 swing=25 amount=1</code></td><td>Swings between the stream and its opposite, one second each way: quieter and a little brighter</td><td>brightness, level, spectral shape</td></tr><tr><td>Flicker</td><td><code>antithesis layer=6 axes=8 swing=6 amount=1</code></td><td>Swings between the stream and its opposite every 240 ms: quieter and brighter</td><td>brightness, level, spectral shape</td></tr><tr><td>Slow Turn</td><td><code>antithesis layer=8 axes=16 swing=50 amount=0.8</code></td><td>Sixteen directions at layer 8, two seconds each way: quieter and brighter</td><td>brightness, level, spectral shape</td></tr><tr><td>Late Negation</td><td><code>antithesis layer=10 axes=8 swing=0 amount=1</code></td><td>Negation at layer 10: much quieter and brighter</td><td>brightness, level, spectral shape</td></tr></tbody></table></div>
         <h3>Parameters</h3>
         <div class="table-wrap"><table>
           <thead><tr><th>Key</th><th>Label</th><th>Range</th><th>Default</th><th>Held on the model</th><th>Tip</th></tr></thead>
@@ -482,11 +486,11 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap"><p>Vector Abliteration Units 0.3.3 (VAU 1) · David M. Berry · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a> · this page built 4 December 2026</p></div>
+    <div class="wrap"><p>Vector Abliteration Units 0.3.4 (VAU 1) · David M. Berry · GPL-3.0-or-later · part of the <a href="https://github.com/vector-lab-tools">Vector Lab</a> · this page built 4 December 2026</p></div>
   </footer>
 
   <script src="site.js?v=3bed5fa99f"></script>
-  <script src="vau-catalogue-audio.js?v=de6c1c198a"></script>
+  <script src="vau-catalogue-audio.js?v=0ee2b9371f"></script>
   <script src="vau-audio.js?v=1137c831c0"></script>
   <script src="vau-card.js?v=088c6ddfd2"></script>
   <script src="vau-cards.js?v=29684ebbac"></script>
